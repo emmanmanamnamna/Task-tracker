@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header>
+            <h1><span class="highlight">Manage</span> Your Task</h1>
+        </header>
+
+        <form id="task-form" class="card">
+            <input type="text" id="task-input" placeholder="Add new task..." required>
+            <div class="form-controls">
+                <select id="category-select">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="code">Code</option>
+                    <option value="system">System</option>
+                </select>
+                <button type="submit" class="btn futuristic-btn">
+                    <span class="icon">⚡</span> Add Task
+                </button>
+            </div>
+        </form>
+
+        <div class="task-display card">
+            
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="work">Work</button>
+                <button class="filter-btn" data-category="personal">Personal</button>
+                <button class="filter-btn" data-category="code">Code</button>
+                <button class="filter-btn" data-category="system">System</button>
+            </div>
+            
+            <ul id="task-list">
+                </ul>
+        </div>
+
+    </div>
+
+    <div id="confirmation-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2><span class="highlight-danger">Deletion</span> Protocol</h2>
+            <p>Are you sure you want to terminate this task?</p>
+            <p class="modal-task-text"></p>
+            <div class="modal-buttons">
+                <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button id="modal-confirm-btn" class="btn btn-danger">Confirm Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
